@@ -1,0 +1,31 @@
+\usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,needspace,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Nimbus Sans}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\chinesefont[AutoFakeSlant=0.17]{Noto Serif CJK SC}
+\definecolor{ink}{HTML}{23485B}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Haitian Liu (刘海天)}}
+\setcounter{secnumdepth}{2}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fname}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\zh}[1]{{\chinesefont#1}}
+\newcommand{\paperheader}[3]{%
+\begin{center}
+{\LARGE\bfseries #1\par}
+\vspace{8pt}
+{\large #2\par}
+\vspace{4pt}
+{\small #3\par}
+\end{center}}

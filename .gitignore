@@ -1,0 +1,6 @@
+__pycache__/
+*.aux
+*.log
+*.out
+/manuscript/*.pdf
+/Schur539_affine_progress/evolved_words.txt.gz

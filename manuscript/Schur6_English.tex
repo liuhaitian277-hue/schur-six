@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\fancyhead[L]{\small\color{ink} The sixth Schur number}
+\fancyhead[R]{\small\color{ink} Haitian Liu}
+\hypersetup{pdftitle={Obstructions to Extending Six-Colour Schur Partitions to 539}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\paperheader{Obstructions to Extending Six-Colour\\Schur Partitions to 539}{Haitian Liu (\zh{刘海天})}{26 November 2026}
+\begin{abstract}
+We give reproducible obstructions to constructing a six-colour Schur partition of $[539]$. No such partition can preserve any three complete colour classes of either of McKenna's two 538-term colourings, as verified by 40 LRAT refutations. For a collection of 1,024 538-term records, a valid 539-term colouring must differ from each record in at least 39 old positions, including one among the first 166. For a construction that samples Rowley's or Amaru's seven-colour word modulo its length plus one and preserves any five sampled classes, we prove an exact maximum of 536 for sampling from the origin. Allowing an offset gives an explicit 538-term example from Amaru's word. For length 539, screening and checked branch proofs leave 626 offset--step pairs across both words. We also derive restrictions on equality in the upper bound $S(6)\le1776$ obtained from Tatarevic's four-colour Ramsey bound. The value of $S(6)$ remains open.
+\end{abstract}
+
+\section{Setup and scope}
+Write $[n]=\{1,\ldots,n\}$. A colouring $w\colon[n]\to\{1,\ldots,k\}$ is valid if $w(x),w(y),w(z)$ are never all equal when $x+y=z\le n$. We allow $x=y$. A colour class in a valid colouring is sum-free. The Schur number $S(k)$ is the largest $n$ with a valid $k$-colouring. The published lower bounds for $S(6)$ progressed from 536 \cite{FS} to 537 \cite{CZL} and 538 \cite{McK}. We use the two explicit 538-term words from McKenna's archive, called $A$ and $B$, and the seven-colour words of lengths 1696 and 1778 due to Rowley and Amaru \cite{Rowley,Amaru}. The present computations independently check these input colourings, including all 72,361 pairs $1\le x\le y$ with $x+y\le538$ for each of $A$ and $B$.
+
+For an old word $w$ and a new colouring $u$, retaining a class means that every old position of that class keeps its colour. Such a colour may absorb additional positions. Labels may be permuted globally, so choosing which classes correspond to retained colours entails no loss of generality. The papers and data supplying the input bounds are credited separately from the deductions below.
+
+\section{Preserving classes of the known 538-term words}
+\label{sec:frozen}
+\begin{theorem}
+A valid six-colouring of $[539]$ changes at least one position in at least four old classes of $A$, and the same is true for $B$.
+\end{theorem}
+\begin{proof}
+For $F$ a set of retained labels and $C_i$ an old class with $i\in F$, a nonretained position cannot receive $i$ if it belongs to
+\[
+B(C_i)=\bigl((C_i+C_i)\cup(C_i-C_i)\cup\{v:2v\in C_i\}\bigr)\cap[539].
+\]
+The sum and difference use two fixed positions and allow equal summands. The last term uses the new position twice. Let $U$ be the set of nonretained positions forbidden every label in $F$. The restriction to $U$ must be a valid $(6-\abs{F})$-colouring of the Schur triples internal to $U$.
+
+For $\abs{F}=3$, introduce Boolean variables $X_{v,i}$ for $v\in U$, $i\in\{1,2,3\}$. Include one positive clause per position, binary clauses forbidding two colours at a position, and clauses $\neg X_{x,i}\lor\neg X_{y,i}\lor\neg X_{x+y,i}$ for internal triples. Repeated literals are collapsed. Relabel the free colours so the first position in a deterministic order has label 1 and the second has label 1 or 2. This preserves existence. For each input word all $\binom63=20$ formulas are refuted. The verifier regenerates the formulas and checks each addition by the indicated unit-propagation steps in an LRAT proof \cite{LRAT}, ending at the empty clause.
+\end{proof}
+
+An earlier small-core check treats all 30 choices formed by retaining four classes from $A$ or $B$. The accompanying script verifies, for each choice, a subset of $U$ with no two-colouring. For example, with labels $1,2,3,4$ retained, the same core $\{5,262,267,272,277,534,539\}$ works for both words. The script first verifies that each core position is forbidden every retained colour and then exhausts its binary colourings. These 30 reduced examples give shorter refutations in their corresponding cases.
+
+\section{Distance and prefix obstructions}
+\label{sec:distance}
+For a fixed labelling, write $D(w,u)=\abs{\{x\in[538]:w(x)\ne u(x)\}}$. The following statements hold for every labelling of the new colours and hence for the minimum over permutations of them.
+\begin{theorem}
+For each of the 1,024 input records of length 538, every valid extension by arbitrary recolouring to $[539]$ satisfies $D(w,u)\ge39$ and changes some position in $[166]$. The individual lower bounds are 39 for $A$, 41 for $B$, and 43 for the translated-sampling example in Section~\ref{sec:affine}.
+\end{theorem}
+
+\subsection{A distance bound from disjoint obstructions}
+For a possible colour $c=u(539)$, let $P_c$ be the set of pairs $\{a,539-a\}$ whose two endpoints have old colour $c$, with $1\le a\le269$. These pairs are disjoint and force $\abs{P_c}$ changes to old $c$ positions. In any one pair, some endpoint $v$ must receive a new colour $d\ne c$. Among the old $d$ positions, $2v$ and $v/2$ must change if they occur, with $v/2$ taken only when integral. Delete these mandatory positions from the old $d$ class, and join two of its remaining positions if their sum or positive difference is $v$. Each edge forces one of its endpoints to change.
+
+Each vertex $a$ in that graph has at most the neighbours $\abs{a-v}$ and $a+v$. A cycle with maximum vertex greater than $v$ would have two neighbours below that maximum, whereas it has at most one. If all vertices are at most $v$, each vertex has at most one neighbour within that range. Thus each component is a path, including isolated vertices. A path of $t$ vertices contains $\lfloor t/2\rfloor$ pairwise disjoint edges. Let $L(w,v,d)$ be the number of mandatory positions plus the sum of these floors. The positions counted by $L$ have old colour $d$, so they are disjoint from the initial $\abs{P_c}$ changes. This gives the computable lower bound
+\begin{equation}
+D(w,u)\ \ge\ \abs{P_c}+
+\max_{P\in P_c}\ \min_{\substack{v\in P\\d\ne c}} L(w,v,d),
+\label{eq:dist}
+\end{equation}
+where the maximum is zero if $P_c$ is empty. Taking the minimum over $c$ gives a uniform bound for the word.
+
+The collection comprises 1,021 length-538 records from the Chen--Zhu--Long follow-up data \cite{CZL}, plus $A$, $B$, and the example in Section~\ref{sec:affine}. Counts refer to records, including equivalent colourings. The direct pair count alone has minimum 28 in this collection. With \eqref{eq:dist}, the histogram of certified lower bounds is
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Minimum over new colour &39&40&41&42&43&44&45&46\\
+Records &15&195&322&166&102&106&99&19\\\bottomrule
+\end{tabular}
+\end{center}
+The earlier greedy disjoint-obstruction computation for $(A,B)$ gives $(75,53,39,41,39,76)$ and $(75,57,41,43,41,68)$ respectively, in order of the colour of 539. For the translated example, \eqref{eq:dist} gives $(67,59,43,44,44,84)$. These are lower bounds on distance. Attainment by a valid 539-term colouring remains unresolved.
+
+\subsection{A certificate for the first 166 positions}
+Normalize the labels of a prefix by order of first appearance. The 1,023 public records produce 783 distinct prefixes of length 166. The additional example gives a distinct prefix. Fix each of the 784 prefixes and allow the other 373 positions of $[539]$ to use all six colours. Each resulting problem has a checked refutation tree. At any node, fixed classes imply the forbidden colours given by $B(C_i)$. A position with one available colour is forced. A leaf derives a contradiction, and an internal node branches over every remaining colour of a chosen position. The checker recomputes these inferences directly from integer sums and differences and verifies that every branch is covered. No assumption about the sharpness of 166 enters this claim.
+
+\section{Sampling two seven-colour constructions}
+\label{sec:affine}
+Fix a source word $W$ on $[L]$, put $M=L+1$, and take the word
+\[
+x\longmapsto W\bigl((b+dx)\bmod M\bigr),\qquad x\in[n],
+\]
+with $1\le d<M$ and $0\le b<M$. We require the residues to be nonzero and pairwise distinct. Select any five of the seven sampled labels and retain the corresponding classes under an injective map to five of the six final colours. A sampled class may be empty. All other positions can be independently recoloured using any of the six final colours.
+
+\subsection{Exact maximum for zero offset}
+\begin{theorem}
+With $b=0$, the largest possible $n$ in this construction is 536, for either of the two source words separately.
+\end{theorem}
+\begin{proof}
+With $d=1$, both original prefixes of length 536 are valid and use six colours. At $n=537$, a permissible step has $M/\gcd(M,d)>537$. There are 1,696 and 1,776 such steps for the respective inputs. The following counts include all choices of five retained labels, after identical sampled words are merged.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & Distinct samples & Retention choices & Forced triple & LRAT \\\midrule
+1696&848&17,808&17,774&34\\
+1778&888&18,648&18,621&27\\\bottomrule
+\end{tabular}
+\end{center}
+The forced set $U$ from Section~\ref{sec:frozen} has only one available colour. An internal Schur triple therefore refutes a case. In the remaining 61 cases, the verifier assigns Boolean variables to all movable positions and enforces their available colours together with every Schur constraint. It substitutes the fixed classes and checks an LRAT refutation of each formula. Any permitted construction of larger length would restrict to a permitted construction of length 537.
+\end{proof}
+
+\subsection{An explicit example with nonzero offset}
+For Amaru's word let $(b,d)=(620,1)$, and retain source labels $0,1,2,3,4$, using the source convention $0,\ldots,6$. Classes 0 and 4 are empty in this length-538 window. The retained positions in classes 1, 2 and 3 are respectively $\{4,535\}$, $\{1,538\}$ and $\{10,529\}$. In \fname{affine538.word} they receive colours 4, 1 and 3. The other two retained labels can be mapped to 2 and 5. The supplied file is checked against all Schur constraints and these six assignments. It was obtained by using $A$ to guide a satisfiability search. Its length is consistent with McKenna's existing lower bound.
+
+\subsection{Certified screening at length 539}
+For each source, the scan iterates all admissible offset--step pairs. The residues are distinct exactly when $M/\gcd(M,d)\ge539$, with nonzero residues tested separately. If at least three of the seven sampled classes each already contain a Schur triple, no five classes can be retained. The zero-offset cases are handled by the preceding theorem. The remaining tests enumerate all eligible choices of five classes. After relabelling identical partial assignments this gives 2,902 distinct cases. The 1,047 refutation trees provided here suffice to exclude 454 complete parameter pairs. A pair is excluded only if every admissible retention choice is refuted.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$L$ & Pairs scanned & Initial conflicts & Zero offset & Further exclusions & Open\\\midrule
+1696 &1,963,968&1,961,794&1,696&242&236\\
+1778 &2,202,240&2,199,862&1,776&212&390\\\midrule
+Total &4,166,208&4,161,656&3,472&454&626\\\bottomrule
+\end{tabular}
+\caption{Admissible pairs for the two fixed sources at length 539. The last four columns partition the scanned pairs.}
+\end{table}
+The final parameter list is in \fname{remaining.tsv}. The result gives a lower bound of 538 for the translated construction across the two words and leaves its feasibility at 539 unresolved.
+
+\section{A check of splicing published words}
+As a separate construction, take positions $1$ through $k$ from a public length-538 word and place the reverse of the first $539-k$ entries of another public word at positions $k+1$ through 539. Allow every matching of colour names between the two pieces. We used the 1,023 public records and the cuts
+\[
+k\in\{269,270,271,275,280,290,300,320,350,400,450,500\}.
+\]
+No two suffix positions can sum to an integer in the interval because $2(k+1)>539$. The prefix is valid. A prefix class $P$ can therefore be paired with a suffix class $H$ exactly when $(P+P)\cap H$ and $P\cap(H-H)$ are both empty. This reduces each pair of pieces to perfect matching between six prefix classes and six suffix classes. Deduplication within each cut and colour relabelling give 10,245,172 prefix--suffix pairs across the twelve cuts. None has a perfect matching. The check addresses only the specified cuts and the selected pool of words.
+
+\Needspace{12\baselineskip}
+\section{Ramsey bound and constraints at equality}
+\begin{theorem}
+Tatarevic's bound $R_4(3)\le60$ implies $S(6)\le1776$. If $N=1776$ has a valid six-colouring, its classes $C_1,\ldots,C_6$ give a partition of the nonzero residues modulo $1777$ into symmetric, sum-free sets of size 296. For $i\ne j$,
+\[
+\abs{2C_i\cap C_j}\equiv0\pmod4.
+\]
+The multiplicative stabilizer of each $C_i$ in $(\Z/1777\Z)^\times$ has order dividing 8.
+\end{theorem}
+\begin{proof}
+In an $r$-colour complete graph without a monochromatic triangle, an $i$-neighbourhood has at most $R_{r-1}(3)-1$ vertices, since no internal edge can use $i$. Counting the neighbours of one vertex gives the recurrence $R_r(3)\le r(R_{r-1}(3)-1)+2$. The four-colour preprint bound \cite{Tat} gives $R_5(3)\le297$ and $R_6(3)\le1778$. A valid colouring of $[N]$ induces a triangle-free-in-every-colour edge colouring on $0,\ldots,N$ by colouring an edge with the colour of its length. Thus $N+1<R_6(3)$, as in the classical Schur--Ramsey argument \cite{FS,Heule}.
+
+For $N=1776=6\cdot296$, each vertex has 296 neighbours in each colour since no such degree can exceed 296. At vertex 0 this gives the class sizes. Comparing the colour degrees at $k-1$ and $k$ replaces the length $1777-k$ by $k$ and leaves the count of every colour unchanged. Hence $w(k)=w(1777-k)$. A modular sum $a+b=c+1777$ of three same-colour residues would imply the ordinary same-colour sum $c+(1777-a)=b$. The symmetry therefore turns each class into a modular sum-free set.
+
+Inside the $i$-neighbourhood of 0, identified with $C_i$, the degree of each of the five other colours is at most $R_4(3)-1\le59$. The degree sum is $295=5\cdot59$, so each degree is 59. For $j\ne i$ there are $296\cdot59/2=8732$ edges of colour $j$ in this neighbourhood. Inversion $x\mapsto-x$ preserves the colouring. All edges form pairs under inversion except edges with endpoints $\{x,-x\}$. The latter have colour $j$ exactly when $2x\in C_j$. There must be an even number of these fixed edges, whence $\abs{2C_i\cap C_j}$ is divisible by four.
+
+The prime $1777$ has cyclic multiplicative group of order $1776$. A stabilizer acts freely on $C_i$, so its order divides $\abs{C_i}=8\cdot37$. It contains $-1$ by symmetry. Modular exponentiation gives $2^{37}\equiv-1\pmod{1777}$, so $-2$ has order 37. A stabilizer divisible by 37 must contain the unique subgroup of that order, hence contains $-2$ and $2$. This would violate $2C_i\cap C_i=\varnothing$. The stabilizer order therefore divides 8.
+\end{proof}
+The global interval obtained is $538\le S(6)\le1776$. The equality constraints are conditional on the four-colour bound used above. The exclusions at 539 concern the indicated retained classes, prefixes, or sampling construction.
+
+\section{Reproducibility}
+The supplementary archive contains the input words, the 538-term example, the remaining parameter list, the LRAT traces and the branch trees. Run \fname{python3 verify_all.py} from the archive root. Most checks need only Python 3.8 or later and its standard library. The affine enumeration, branch-tree replay and distance histogram also use a C++17 compiler. The supplied verifiers reconstruct the problems from the data. They check 40 three-class LRAT refutations, 61 zero-offset LRAT refutations, 1,047 refutations for shifted samples and 784 prefix refutations. The separate script \fname{verify_splice.py} repeats the splicing test. The data sources and all scripts are listed in the archive.
+
+\paragraph{Computational assistance.} OpenAI Codex assisted with computational exploration, proof development, verification scripts, and manuscript preparation.
+\input{references}
+\end{document}
